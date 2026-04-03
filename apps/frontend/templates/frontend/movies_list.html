@@ -1,0 +1,35 @@
+{% extends "frontend/base.html" %}
+
+{% block title %}Movies | Movie Platform{% endblock %}
+
+{% block content %}
+<section class="section-head">
+    <h1>Movies</h1>
+</section>
+
+<div class="movie-grid">
+    {% for movie in movies %}
+        <article class="movie-card">
+            <h3>
+                <a href="{% url 'movie-detail-page' movie.slug %}">{{ movie.title }}</a>
+            </h3>
+
+            <p>{{ movie.description|truncatechars:140 }}</p>
+
+            <div class="meta">
+                <span>{{ movie.release_date }}</span>
+                <span>{{ movie.duration }} min</span>
+                <span>{{ movie.country }}</span>
+            </div>
+
+            <div class="genres">
+                {% for genre in movie.genres.all %}
+                    <span class="tag">{{ genre.name }}</span>
+                {% endfor %}
+            </div>
+        </article>
+    {% empty %}
+        <p>No movies found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

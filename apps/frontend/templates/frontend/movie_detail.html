@@ -1,0 +1,43 @@
+{% extends "frontend/base.html" %}
+
+{% block title %}{{ movie.title }} | Movie Platform{% endblock %}
+
+{% block content %}
+<article class="movie-detail">
+    <h1>{{ movie.title }}</h1>
+
+    <div class="meta">
+        <span>Release: {{ movie.release_date }}</span>
+        <span>Duration: {{ movie.duration }} min</span>
+        <span>Country: {{ movie.country }}</span>
+        <span>Status: {{ movie.status }}</span>
+    </div>
+
+    <section class="detail-block">
+        <h2>Description</h2>
+        <p>{{ movie.description }}</p>
+    </section>
+
+    <section class="detail-block">
+        <h2>Genres</h2>
+        <div class="genres">
+            {% for genre in movie.genres.all %}
+                <span class="tag">{{ genre.name }}</span>
+            {% empty %}
+                <span>No genres</span>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="detail-block">
+        <h2>Cast</h2>
+        <ul>
+            {% for cast in movie.cast_members.all %}
+                <li>{{ cast.person.full_name }} — {{ cast.role_name }}</li>
+            {% empty %}
+                <li>No cast added yet.</li>
+            {% endfor %}
+        </ul>
+    </section>
+</article>
+{% endblock %}

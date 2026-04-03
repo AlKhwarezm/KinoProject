@@ -1,0 +1,34 @@
+{% extends "frontend/base.html" %}
+
+{% block title %}Home | Movie Platform{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Movie Platform</h1>
+    <p>Backend-focused portfolio project built with Django and DRF.</p>
+</section>
+
+<section>
+    <div class="section-head">
+        <h2>Latest Movies</h2>
+        <a href="{% url 'movies-list-page' %}">View all</a>
+    </div>
+
+    <div class="movie-grid">
+        {% for movie in latest_movies %}
+            <article class="movie-card">
+                <h3>
+                    <a href="{% url 'movie-detail-page' movie.slug %}">{{ movie.title }}</a>
+                </h3>
+                <p>{{ movie.description|truncatechars:120 }}</p>
+                <div class="meta">
+                    <span>{{ movie.release_date }}</span>
+                    <span>{{ movie.duration }} min</span>
+                </div>
+            </article>
+        {% empty %}
+            <p>No published movies yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
